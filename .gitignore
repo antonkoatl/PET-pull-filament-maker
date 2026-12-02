@@ -1,0 +1,27 @@
+# SDCC build products
+*.ihx
+*.bin
+*.asm
+*.lst
+*.map
+*.rel
+*.rst
+*.sym
+*.lk
+
+# Simulator output and local verification reports
+*.log
+*-sim.cmd
+*-sim.json
+runtime-check.json
+verification.json
+
+# Device readbacks and programming evidence
+backups/
+flash-evidence-*/
+
+# Python and editor caches
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
