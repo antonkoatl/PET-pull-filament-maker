@@ -11,15 +11,35 @@ Firmware for an STM8S103F3P6 controller with a TM1637 display, a 12 V heater swi
 - Stepper control: PD2 STEP, PD3 DIR (fixed low); selectable rate up to 10,000 STEP/s
 - Startup state: heater 0%, motor stopped, heater mode selected
 
-Power and speed settings are not saved across reset. The heater has no temperature feedback or independent over-temperature protection. Add a suitable independent thermostat or thermal fuse. Check the voltage and current limits of the exact driver and MOSFET modules before connecting them. Keep the heater on its separate fused 12 V supply; never apply 12 V to the MCU pins.
+## Wiring and pinout
+
+![Wiring and pinout diagram](docs/wiring-pinout.svg)
+
+| STM8 pin | Connects to | Function |
+|---|---|---|
+| PC6 | TM1637 CLK | Display clock |
+| PC7 | TM1637 DIO | Display data |
+| PC3 | Momentary button to GND | Decrease selected setting |
+| PC4 | Momentary button to GND | Increase selected setting |
+| PC5 | Momentary button to GND | Switch heater/motor mode |
+| PD2 | Driver STEP/PUL | Step pulses |
+| PD3 | Driver DIR | Direction, held low by firmware |
+| PD4 | XY-MOS TRIG/PWM | Active-high heater PWM, nominal 1 kHz |
+| GND | Display and module signal grounds | Common logic reference |
+| USB 5 V | TM1637 VCC | Display power |
+
+Power the heater and motor driver from their appropriately rated external supply. For the XY-MOS module, follow its printed terminal labels: the described module has VIN+/VIN− for supply and OUT+/OUT− for the heater. Put a fuse in the 12 V positive feed. Verify the exact module's terminal arrangement and logic input requirements before wiring; do not infer terminals from their physical position. The MCU GPIO is 3.3 V. Disconnect USB and all external power before changing wiring.
+
+The heater has no temperature feedback or independent over-temperature protection. Add a suitable independent thermostat or thermal fuse. Check the voltage and current limits of the exact driver and MOSFET modules before connecting them. Keep the heater on its separate fused 12 V supply; never apply 12 V to the MCU pins.
 
 ## Repository layout
 
 ```text
 firmware/       MCU application and control headers
- tests/         Controller test program run in uCsim
- tools/          Build, verification, diagnostics, and ST-LINK utilities
- README.md       Project overview and instructions
+tests/          Controller test program run in uCsim
+tools/          Build, verification, diagnostics, and ST-LINK utilities
+docs/           Wiring and pinout diagram
+README.md       Project overview and instructions
 ```
 
 Build products, simulator output, device readbacks, and programming backups are generated locally and ignored by Git.

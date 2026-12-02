@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">STM8 heater controller wiring and pinout</title>
+  <desc id="desc">Aligned signal wiring from STM8S103F3P6 pins to display, buttons, stepper driver, and XY-MOS heater switch, followed by power connection notes.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #182338; }
+      .title { font-size: 32px; font-weight: 700; }
+      .subtitle { font-size: 17px; fill: #526178; }
+      .heading { font-size: 20px; font-weight: 700; }
+      .body { font-size: 16px; }
+      .small { font-size: 14px; fill: #526178; }
+      .pin { font-size: 16px; font-weight: 700; }
+      .card { fill: #fff; stroke: #64748b; stroke-width: 2; rx: 14; }
+      .board { fill: #edf3ff; stroke: #3158a5; stroke-width: 3; rx: 18; }
+      .powercard { fill: #fff8eb; stroke: #c47b17; stroke-width: 2; rx: 14; }
+      .warning { fill: #fff2f0; stroke: #c2413a; stroke-width: 2; rx: 12; }
+      .signal { fill: none; stroke: #2563eb; stroke-width: 3; marker-end: url(#arrow); }
+      .ground { fill: none; stroke: #64748b; stroke-width: 3; stroke-dasharray: 8 6; }
+      .rule { stroke: #d6deeb; stroke-width: 2; }
+      .wiretag { font-size: 13px; font-weight: 700; fill: #1d4ed8; paint-order: stroke; stroke: #f8fafc; stroke-width: 5px; stroke-linejoin: round; }
+      .warntext { font-size: 15px; font-weight: 700; fill: #9f2721; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/></marker>
+  </defs>
+  <rect width="1600" height="1120" fill="#f8fafc"/>
+  <text x="60" y="62" class="title">STM8 heater controller · wiring and pinout</text>
+  <text x="60" y="94" class="subtitle">Each blue wire is aligned with the matching labeled MCU pin and module terminal.</text>
+
+  <!-- Left side modules -->
+  <rect x="70" y="250" width="360" height="190" class="card"/>
+  <text x="100" y="290" class="heading">TM1637 display</text>
+  <line x1="100" y1="305" x2="400" y2="305" class="rule"/>
+  <text x="100" y="330" class="body">CLK</text><text x="400" y="330" text-anchor="end" class="small">to MCU PC6</text>
+  <text x="100" y="380" class="body">DIO</text><text x="400" y="380" text-anchor="end" class="small">to MCU PC7</text>
+  <text x="100" y="420" class="small">VCC: board 5 V · GND: common logic ground</text>
+
+  <rect x="70" y="485" width="360" height="230" class="card"/>
+  <text x="100" y="525" class="heading">Momentary buttons</text>
+  <line x1="100" y1="540" x2="400" y2="540" class="rule"/>
+  <text x="100" y="565" class="body">− button</text><text x="400" y="565" text-anchor="end" class="small">to MCU PC3</text>
+  <text x="100" y="615" class="body">+ button</text><text x="400" y="615" text-anchor="end" class="small">to MCU PC4</text>
+  <text x="100" y="665" class="body">Mode button</text><text x="400" y="665" text-anchor="end" class="small">to MCU PC5</text>
+  <text x="100" y="695" class="small">Other side of each button connects to GND.</text>
+
+  <!-- MCU board with explicit port rows -->
+  <rect x="540" y="190" width="520" height="610" class="board"/>
+  <text x="800" y="235" text-anchor="middle" class="heading">STM8S103F3P6</text>
+  <text x="800" y="263" text-anchor="middle" class="small">USB powered · 3.3 V GPIO</text>
+  <line x1="575" y1="282" x2="1025" y2="282" class="rule"/>
+  <text x="575" y="305" class="small">INPUTS</text>
+  <text x="575" y="330" class="pin">PC6</text><text x="640" y="330" class="body">TM1637 CLK</text>
+  <text x="575" y="380" class="pin">PC7</text><text x="640" y="380" class="body">TM1637 DIO</text>
+  <text x="575" y="565" class="pin">PC3</text><text x="640" y="565" class="body">Decrease button</text>
+  <text x="575" y="615" class="pin">PC4</text><text x="640" y="615" class="body">Increase button</text>
+  <text x="575" y="665" class="pin">PC5</text><text x="640" y="665" class="body">Mode button</text>
+  <text x="900" y="305" class="small">STEPPER OUTPUTS</text>
+  <text x="930" y="375" class="body">STEP</text><text x="1025" y="375" class="pin">PD2</text>
+  <text x="950" y="435" class="body">DIR</text><text x="1025" y="435" class="pin">PD3</text>
+  <text x="900" y="630" class="small">HEATER OUTPUT</text>
+  <text x="925" y="695" class="body">Heater PWM</text><text x="1025" y="695" class="pin">PD4</text>
+  <text x="575" y="755" class="pin">GND</text><text x="640" y="755" class="small">Shared ground · see power guide</text>
+  <text x="800" y="785" text-anchor="middle" class="small">Settings reset on power-up: heater 0% · motor stopped</text>
+
+  <!-- Right side modules -->
+  <rect x="1170" y="285" width="360" height="270" class="card"/>
+  <text x="1200" y="325" class="heading">Stepper driver</text>
+  <line x1="1200" y1="340" x2="1500" y2="340" class="rule"/>
+  <text x="1200" y="375" class="body">STEP / PUL</text><text x="1500" y="375" text-anchor="end" class="small">from PD2</text>
+  <text x="1200" y="435" class="body">DIR</text><text x="1500" y="435" text-anchor="end" class="small">from PD3</text>
+  <text x="1200" y="500" class="small">Driver power and motor coils: follow board labels.</text>
+  <text x="1200" y="535" class="small">Firmware holds DIR LOW.</text>
+
+  <rect x="1170" y="610" width="360" height="190" class="card"/>
+  <text x="1200" y="650" class="heading">XY-MOS module</text>
+  <line x1="1200" y1="665" x2="1500" y2="665" class="rule"/>
+  <text x="1200" y="695" class="body">TRIG / PWM</text><text x="1500" y="695" text-anchor="end" class="small">from PD4</text>
+  <text x="1200" y="775" class="small">Supply and heater terminals are detailed below.</text>
+
+  <!-- Signal wires: endpoint rows match the labeled pin and terminal rows -->
+  <path d="M430 330 H540" class="signal"/>
+  <path d="M430 380 H540" class="signal"/>
+  <path d="M430 565 H540" class="signal"/>
+  <path d="M430 615 H540" class="signal"/>
+  <path d="M430 665 H540" class="signal"/>
+  <path d="M1060 375 H1170" class="signal"/>
+  <path d="M1060 435 H1170" class="signal"/>
+  <path d="M1060 695 H1170" class="signal"/>
+
+  <!-- Separate power and ground guide; no power routes cross signal wires -->
+  <rect x="70" y="835" width="1460" height="205" class="powercard"/>
+  <text x="105" y="875" class="heading">Power and ground connections</text>
+  <line x1="105" y1="892" x2="1495" y2="892" stroke="#ead5ad" stroke-width="2"/>
+  <text x="105" y="925" class="body" font-weight="700">Logic</text>
+  <text x="105" y="953" class="small">USB powers the MCU. Board 5 V powers TM1637 VCC.</text>
+  <text x="105" y="980" class="small">Join display, driver signal, XY-MOS signal, and MCU GND.</text>
+  <text x="105" y="1010" class="small">Driver inputs must accept 3.3 V logic.</text>
+  <line x1="575" y1="910" x2="575" y2="1015" stroke="#ead5ad" stroke-width="2"/>
+  <text x="615" y="925" class="body" font-weight="700">Heater circuit</text>
+  <text x="615" y="953" class="small">Fused 12 V + → VIN+ · supply 0 V → VIN−</text>
+  <text x="615" y="980" class="small">Heater connects across OUT+ and OUT−.</text>
+  <text x="615" y="1010" class="small">Confirm terminal labels and logic level on your exact module.</text>
+  <line x1="1080" y1="910" x2="1080" y2="1015" stroke="#ead5ad" stroke-width="2"/>
+  <text x="1120" y="925" class="body" font-weight="700">Stepper circuit</text>
+  <text x="1120" y="953" class="small">Power driver and motor per their ratings and labels.</text>
+  <text x="1120" y="980" class="small">Connect motor coils only to driver motor outputs.</text>
+  <text x="1120" y="1010" class="small">Share signal ground; do not connect motor power to MCU.</text>
+
+  <rect x="70" y="1060" width="1460" height="42" class="warning"/>
+  <text x="800" y="1087" text-anchor="middle" class="warntext">Disconnect USB and all external power before wiring. Never apply 12 V to STM8. Add independent thermal protection; firmware has no temperature sensor.</text>
+</svg>
